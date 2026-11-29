@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+  Tokens de marca Mycelium · Forest Floor (modo oscuro cálido)
+  Fuente: brand/brand-contract.json + referencias de producto (reference/*.PNG).
+  - Musgo es la identidad y el color de acción.
+  - Teal (bio) solo para momentos de señal / recuperación. Nunca acento general.
+*/
+:root {
+  color-scheme: dark;
+
+  /* Superficies */
+  --background: #14130f;
+  --foreground: #ede8df;
+  --card: #1e1c17;
+  --card-foreground: #ede8df;
+  --popover: #1e1c17;
+  --popover-foreground: #ede8df;
+  --surface-2: #26241f;
+  --sidebar: #181712;
+
+  /* Acción: musgo */
+  --primary: #b9cf8e;
+  --primary-foreground: #15140f;
+  --moss: #a8b59a;
+  --moss-hover: #c8d0bd;
+  --moss-deep: #6b7d57;
+  --moss-wash: #2d3924;
+
+  --secondary: #26241f;
+  --secondary-foreground: #ede8df;
+  --muted: #26241f;
+  --muted-foreground: #b5ad9c;
+  --faint: #968f7e;
+  --accent: #2a2822;
+  --accent-foreground: #ede8df;
+
+  --border: #2e2b24;
+  --border-strong: #3e3b34;
+  --input: #2e2b24;
+  --ring: #a8b59a;
+
+  /* Estados */
+  --success: #9fc77f;
+  --success-wash: #233021;
+  --warning: #e6d18a;
+  --warning-wash: #3a3220;
+  --danger: #f4a4a4;
+  --danger-wash: #3e2323;
+  --destructive: #f4a4a4;
+
+  /* Señal (solo recuperación / pulso) */
+  --bio-teal: #5eead4;
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface-2: var(--surface-2);
+  --color-sidebar: var(--sidebar);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-moss: var(--moss);
+  --color-moss-hover: var(--moss-hover);
+  --color-moss-deep: var(--moss-deep);
+  --color-moss-wash: var(--moss-wash);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-wash: var(--success-wash);
+  --color-warning: var(--warning);
+  --color-warning-wash: var(--warning-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-destructive: var(--destructive);
+  --color-bio-teal: var(--bio-teal);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Degradado oscuro muy sutil, con un velo de musgo abajo a la derecha */
+    background-image:
+      radial-gradient(1200px 700px at 100% 100%, rgb(74 92 46 / 0.22), transparent 60%),
+      radial-gradient(900px 600px at 0% 0%, rgb(62 50 40 / 0.18), transparent 60%);
+    background-attachment: fixed;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal tracking-tight;
+  }
+}
+
+@layer components {
+  /* Eyebrow: mono, mayúsculas, espaciado, tinte musgo */
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-moss;
+  }
+}
+
+/* Onda del micrófono mientras Diego habla */
+@keyframes onda {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.onda-barra {
+  animation: onda 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .onda-barra { animation: none; }
+}
+
+@keyframes llenar {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* React Flow en modo oscuro cálido */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-node-background-color: transparent;
+  --xy-node-border: none;
+  --xy-controls-button-background-color: var(--card);
+  --xy-controls-button-background-color-hover: var(--accent);
+  --xy-controls-button-color: var(--muted-foreground);
+  --xy-controls-button-border-color: var(--border);
+  --xy-edge-label-background-color: var(--background);
+}
+.react-flow__node:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.react-flow__controls {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+/* Áreas con scroll dentro del teléfono: sin barra visible */
+.telefono-scroll {
+  scrollbar-width: none;
+}
+.telefono-scroll::-webkit-scrollbar {
+  display: none;
+}
